@@ -20,8 +20,8 @@ public class UserService {
     public UserCreateRespDto createUser(UserCreateReqDto userCreateReqDto) {
         User user = mapToEntity(userCreateReqDto);
         if(emailExists(user)) {
-            throw new DuplicateResourceException("User with email " + user.getEmail()
-                    + " already exists");
+            throw new DuplicateResourceException(
+                    "An account with this email already exists. Please use a different email.");
         }
         User userResp = userRepository.save(user);
         return mapToDto(userResp);

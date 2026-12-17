@@ -1,11 +1,14 @@
 package com.example.LoanApplication.dto;
 
 
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
 
-@Data
 @Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
 public class ApiResponse<T> {
 
     private boolean success;
