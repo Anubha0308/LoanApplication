@@ -2,9 +2,13 @@ package com.example.LoanApplication.dto;
 
 import com.example.LoanApplication.enums.Gender;
 import jakarta.validation.constraints.*;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class UserCreateReqDto {
 
     @NotBlank(message = "First name is required")
