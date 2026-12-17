@@ -29,7 +29,7 @@ public class User {
     private String phoneNumber;
     private Double loanAmount;//this should be non-negative
     private Double interestRate;//this should be non-negative
-    private Double duration;//should be non-negative
+    private int duration;//should be non-negative
     private LocalDateTime createdAt;//this should be set to current date and time automatically and not be provided by user
 
     @PrePersist

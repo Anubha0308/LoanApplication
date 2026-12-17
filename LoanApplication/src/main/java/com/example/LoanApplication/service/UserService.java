@@ -4,6 +4,7 @@ import com.example.LoanApplication.dto.UserCreateReqDto;
 import com.example.LoanApplication.dto.UserCreateRespDto;
 import com.example.LoanApplication.entity.User;
 import com.example.LoanApplication.exception.DuplicateResourceException;
+import com.example.LoanApplication.exception.UserNotFoundException;
 import com.example.LoanApplication.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -26,6 +27,18 @@ public class UserService {
         User userResp = userRepository.save(user);
         return mapToDto(userResp);
 
+    }
+
+    public UserCreateRespDto findUserByEmail(String email) {
+
+        User user = userRepository.findAll()
+                .stream()
+                .filter(u -> u.getEmail().equals(email))
+                .findFirst()
+                .orElseThrow(() -> new UserNotFoundException(
+                        "User with email " + email + " not found."));
+
+        return mapToDto(user);
     }
 
     private User mapToEntity(UserCreateReqDto request) {

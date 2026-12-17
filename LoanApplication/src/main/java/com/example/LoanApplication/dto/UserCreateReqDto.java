@@ -39,6 +39,6 @@ public class UserCreateReqDto {
     private Double interestRate;
 
     @NotNull(message = "Duration is required")
-    @DecimalMin("0.0")
-    private Double duration;
+    @Min(value = 1, message = "Duration must be a positive number")
+    private int duration;
 }

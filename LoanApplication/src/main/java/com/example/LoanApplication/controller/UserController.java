@@ -5,10 +5,7 @@ import com.example.LoanApplication.dto.UserCreateReqDto;
 import com.example.LoanApplication.dto.UserCreateRespDto;
 import com.example.LoanApplication.service.UserService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
@@ -31,6 +28,17 @@ public class UserController {
                 .data(userCreated)
                 .build();
 
+    }
+
+    @GetMapping("/find-by-email/{email}")
+    public ApiResponse<UserCreateRespDto> findUserByEmail(@PathVariable String email) {
+
+        UserCreateRespDto user = userService.findUserByEmail(email);
+        return ApiResponse.<UserCreateRespDto>builder()
+                .success(true)
+                .message("User found successfully")
+                .data(user)
+                .build();
     }
 
 }
