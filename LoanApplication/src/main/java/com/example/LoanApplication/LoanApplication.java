@@ -9,5 +9,5 @@ public class LoanApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(LoanApplication.class, args);
 	}
-
+	//run method takes care of initializing the application context, starting the embedded server
 }
