@@ -1,9 +1,9 @@
-package com.example.LoanApplication.controller;
+package com.example.LoanApplication.userService.controller;
 
-import com.example.LoanApplication.dto.ApiResponse;
-import com.example.LoanApplication.dto.UserCreateReqDto;
-import com.example.LoanApplication.dto.UserCreateRespDto;
-import com.example.LoanApplication.service.UserService;
+import com.example.LoanApplication.userService.dto.ApiResponse;
+import com.example.LoanApplication.userService.dto.UserCreateReqDto;
+import com.example.LoanApplication.userService.dto.UserCreateRespDto;
+import com.example.LoanApplication.userService.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 

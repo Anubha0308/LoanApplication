@@ -1,15 +1,14 @@
-package com.example.LoanApplication.service;
+package com.example.LoanApplication.userService.service;
 
-import com.example.LoanApplication.dto.UserCreateReqDto;
-import com.example.LoanApplication.dto.UserCreateRespDto;
-import com.example.LoanApplication.entity.User;
-import com.example.LoanApplication.exception.DuplicateResourceException;
-import com.example.LoanApplication.exception.UserNotFoundException;
-import com.example.LoanApplication.repository.UserRepository;
+import com.example.LoanApplication.userService.dto.UserCreateReqDto;
+import com.example.LoanApplication.userService.dto.UserCreateRespDto;
+import com.example.LoanApplication.userService.entity.User;
+import com.example.LoanApplication.userService.exception.DuplicateResourceException;
+import com.example.LoanApplication.userService.exception.UserNotFoundException;
+import com.example.LoanApplication.userService.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-
 public class UserService {
 
     private final UserRepository userRepository;
@@ -50,15 +49,12 @@ public class UserService {
                 .age(request.getAge())
                 .gender(request.getGender())
                 .phoneNumber(request.getPhoneNumber())
-                .loanAmount(request.getLoanAmount())
-                .interestRate(request.getInterestRate())
-                .duration(request.getDuration())
                 .build();
     }
     private UserCreateRespDto mapToDto(User user) {
 
         return UserCreateRespDto.builder()
-                .id(user.getId())
+                .userId(user.getUserId())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .email(user.getEmail())

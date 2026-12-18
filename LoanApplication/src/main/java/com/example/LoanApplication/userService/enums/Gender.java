@@ -1,4 +1,4 @@
-package com.example.LoanApplication.enums;
+package com.example.LoanApplication.userService.enums;
 
 public enum Gender {
     MALE,

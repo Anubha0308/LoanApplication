@@ -1,6 +1,6 @@
-package com.example.LoanApplication.dto;
+package com.example.LoanApplication.userService.dto;
 
-import com.example.LoanApplication.enums.Gender;
+import com.example.LoanApplication.userService.enums.Gender;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -30,15 +30,4 @@ public class UserCreateReqDto {
     @NotBlank(message = "Phone number is required")
     private String phoneNumber;
 
-    @NotNull(message = "Loan amount is required")
-    @DecimalMin("0.0")
-    private Double loanAmount;
-
-    @NotNull(message = "Interest rate is required")
-    @DecimalMin("0.0")
-    private Double interestRate;
-
-    @NotNull(message = "Duration is required")
-    @Min(value = 1, message = "Duration must be a positive number")
-    private int duration;
 }

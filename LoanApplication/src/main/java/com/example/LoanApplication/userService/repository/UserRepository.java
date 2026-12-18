@@ -1,6 +1,6 @@
-package com.example.LoanApplication.repository;
+package com.example.LoanApplication.userService.repository;
 
-import com.example.LoanApplication.entity.User;
+import com.example.LoanApplication.userService.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {

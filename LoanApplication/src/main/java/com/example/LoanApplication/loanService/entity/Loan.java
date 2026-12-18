@@ -1,0 +1,41 @@
+package com.example.LoanApplication.loanService.entity;
+
+import com.example.LoanApplication.loanService.enums.LoanStatus;
+import com.example.LoanApplication.userService.entity.User;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name ="loans")
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Loan {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long loanId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "userId", nullable = false)
+    private User user;
+
+    private Double loanAmount;//this should be non-negative
+    private Double interestRate;//this should be non-negative
+    private int duration;
+    private Double totalAmount;
+    private LoanStatus loanStatus;
+    private LocalDate date;
+
+    @PrePersist
+    public void onCreate() {
+        this.date = LocalDate.now();
+    }
+
+}
+
+

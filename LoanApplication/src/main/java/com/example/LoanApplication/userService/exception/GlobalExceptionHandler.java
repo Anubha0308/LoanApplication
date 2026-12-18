@@ -1,7 +1,7 @@
-package com.example.LoanApplication.exception;
+package com.example.LoanApplication.userService.exception;
 
 
-import com.example.LoanApplication.dto.ApiResponse;
+import com.example.LoanApplication.userService.dto.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

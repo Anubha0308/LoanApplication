@@ -1,4 +1,4 @@
-package com.example.LoanApplication.dto;
+package com.example.LoanApplication.userService.dto;
 
 import lombok.*;
 
@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class UserCreateRespDto {
 
-    private Long id;
+    private Long userId;
     private String firstName;
     private String lastName;
     private String email;

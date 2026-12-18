@@ -1,5 +1,4 @@
-package com.example.LoanApplication.dto;
-
+package com.example.LoanApplication.loanService.dto;
 
 import lombok.*;
 
@@ -8,11 +7,8 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
 public class ApiResponse<T> {
-
     private boolean success;
     private String message;
     private T data;
 }
-
