@@ -36,6 +36,7 @@ public class LoanController {
         return ApiResponse.<String>builder()
                 .success(true)
                 .message("Loan reviewed successfully")
+                .data("Loan with ID " + loanId + " has been reviewed.")
                 .build();
     }
 
