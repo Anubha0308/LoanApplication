@@ -35,7 +35,7 @@ public class Loan {
     //when the loan is first created the status should be pending
     @PrePersist
     public void statusOnCreate() {
-        this.loanStatus = LoanStatus.PENDING;
+        this.loanStatus = LoanStatus.UNDER_REVIEW;
     }
     @PrePersist
     public void onCreate() {

@@ -3,6 +3,7 @@ package com.example.LoanApplication.loanService.service;
 import com.example.LoanApplication.loanService.dto.LoanCreateReqDTO;
 import com.example.LoanApplication.loanService.dto.LoanCreateRespDTO;
 import com.example.LoanApplication.loanService.entity.Loan;
+import com.example.LoanApplication.loanService.enums.LoanStatus;
 import com.example.LoanApplication.loanService.exception.UserNotFoundException;
 import com.example.LoanApplication.loanService.repository.LoanRepository;
 import com.example.LoanApplication.userService.api.UserLookUp;
@@ -16,10 +17,12 @@ public class LoanService {
 
     private final UserLookUp userLookUp;
     private final LoanRepository loanRepository;
+    private final LoanApprovalService loanApprovalService;
 
-    public LoanService(UserLookUp userLookUp, LoanRepository loanRepository) {
+    public LoanService(UserLookUp userLookUp, LoanRepository loanRepository, LoanApprovalService loanApprovalService) {
         this.userLookUp = userLookUp;
         this.loanRepository = loanRepository;
+        this.loanApprovalService = loanApprovalService;
     }
 
     public LoanCreateRespDTO requestLoan(LoanCreateReqDTO loanCreateReqDTO) {
@@ -55,4 +58,26 @@ public class LoanService {
                 .build();
     }
 
+    public void reviewLoan(Long loanId) {
+        Optional<Loan> loanOptional = loanRepository.findById(loanId);
+        if (loanOptional.isPresent()) {
+            Loan loan = loanOptional.get();
+            //loanApproval ki responsibility loanApprovalService ki hai
+            loanApprovalService.approveLoan(loan);
+
+        } else {
+            throw new RuntimeException("Loan with ID " + loanId + " not found.");
+        }
+    }
+
+    public LoanCreateRespDTO checkLoanStatus(Long loanId) {
+        Optional<Loan> loanOptional = loanRepository.findById(loanId);
+        if (loanOptional.isPresent()) {
+            Loan loan = loanOptional.get();
+            return mapToDto(loan);
+
+        } else {
+            throw new RuntimeException("Loan with ID " + loanId + " not found.");
+        }
+    }
 }

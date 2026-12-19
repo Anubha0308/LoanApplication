@@ -5,10 +5,7 @@ import com.example.LoanApplication.loanService.dto.LoanCreateReqDTO;
 import com.example.LoanApplication.loanService.dto.LoanCreateRespDTO;
 import com.example.LoanApplication.loanService.service.LoanService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("api/loans")
@@ -21,7 +18,7 @@ public class LoanController {
     }
 
     @PostMapping("/request-loan")
-    public LoanCreateRespDTO availLoan(
+    public ApiResponse<LoanCreateRespDTO> availLoan(
             @Valid @RequestBody LoanCreateReqDTO loanCreateReqDTO) {
 
         LoanCreateRespDTO loanAvailed = loanService.requestLoan(loanCreateReqDTO);
@@ -31,5 +28,24 @@ public class LoanController {
                 .data(loanAvailed)
                 .build();
 
+    }
+
+    @PatchMapping("/review-loan/{loanId}")
+    public ApiResponse<String> reviewLoan(@PathVariable Long loanId) {
+        loanService.reviewLoan(loanId);
+        return ApiResponse.<String>builder()
+                .success(true)
+                .message("Loan reviewed successfully")
+                .build();
+    }
+
+    @GetMapping("/check-loan-status/{loanId}")
+    public ApiResponse<LoanCreateRespDTO> checkLoanStatus(@PathVariable Long loanId) {
+        LoanCreateRespDTO loanStatus = loanService.checkLoanStatus(loanId);
+        return ApiResponse.<LoanCreateRespDTO>builder()
+                .success(true)
+                .message("Loan status retrieval successful")
+                .data(loanStatus)
+                .build();
     }
 }

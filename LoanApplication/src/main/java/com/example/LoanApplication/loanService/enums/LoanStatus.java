@@ -1,7 +1,7 @@
 package com.example.LoanApplication.loanService.enums;
 
 public enum LoanStatus {
-    PENDING,
+    UNDER_REVIEW,
     APPROVED,
     REJECTED
 }
