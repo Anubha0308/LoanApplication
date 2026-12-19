@@ -1,10 +1,7 @@
 package com.example.LoanApplication.loanService.dto;
 
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 @Builder
@@ -14,8 +11,9 @@ import lombok.*;
 @NoArgsConstructor
 public class LoanCreateReqDTO {
 
-    @NotBlank(message = "User ID is required")
-    private Long userId;
+    @NotBlank(message = "User email is required")
+    @Email(message = "Please enter a valid email")
+    private String userEmail;
 
     @NotNull(message = "Loan amount is required")
     @DecimalMin("0.0")

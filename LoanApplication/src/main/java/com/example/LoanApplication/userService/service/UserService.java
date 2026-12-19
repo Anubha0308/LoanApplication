@@ -1,5 +1,6 @@
 package com.example.LoanApplication.userService.service;
 
+import com.example.LoanApplication.userService.api.UserLookUp;
 import com.example.LoanApplication.userService.dto.UserCreateReqDto;
 import com.example.LoanApplication.userService.dto.UserCreateRespDto;
 import com.example.LoanApplication.userService.entity.User;
@@ -8,8 +9,10 @@ import com.example.LoanApplication.userService.exception.UserNotFoundException;
 import com.example.LoanApplication.userService.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
-public class UserService {
+public class UserService implements UserLookUp {
 
     private final UserRepository userRepository;
 
@@ -26,6 +29,11 @@ public class UserService {
         User userResp = userRepository.save(user);
         return mapToDto(userResp);
 
+    }
+
+    @Override
+    public Optional<User> getUserByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
     public UserCreateRespDto findUserByEmail(String email) {

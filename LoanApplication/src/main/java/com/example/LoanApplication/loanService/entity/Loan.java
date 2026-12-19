@@ -30,10 +30,21 @@ public class Loan {
     private Double totalAmount;
     private LoanStatus loanStatus;
     private LocalDate date;
+    private LocalDate updatedDate;
 
+    //when the loan is first created the status should be pending
+    @PrePersist
+    public void statusOnCreate() {
+        this.loanStatus = LoanStatus.PENDING;
+    }
     @PrePersist
     public void onCreate() {
         this.date = LocalDate.now();
+        this.updatedDate = LocalDate.now();
+    }
+    @PreUpdate
+    public void onUpdate() {
+        this.updatedDate = LocalDate.now();
     }
 
 }
