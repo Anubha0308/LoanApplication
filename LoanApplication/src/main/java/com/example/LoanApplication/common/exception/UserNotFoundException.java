@@ -1,4 +1,4 @@
-package com.example.LoanApplication.userService.exception;
+package com.example.LoanApplication.common.exception;
 
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(String message) {

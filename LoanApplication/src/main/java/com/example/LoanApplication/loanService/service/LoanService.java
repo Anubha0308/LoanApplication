@@ -3,8 +3,8 @@ package com.example.LoanApplication.loanService.service;
 import com.example.LoanApplication.loanService.dto.LoanCreateReqDTO;
 import com.example.LoanApplication.loanService.dto.LoanCreateRespDTO;
 import com.example.LoanApplication.loanService.entity.Loan;
+import com.example.LoanApplication.common.exception.UserNotFoundException;
 import com.example.LoanApplication.loanService.enums.LoanStatus;
-import com.example.LoanApplication.loanService.exception.UserNotFoundException;
 import com.example.LoanApplication.loanService.repository.LoanRepository;
 import com.example.LoanApplication.userService.api.UserLookUp;
 import com.example.LoanApplication.userService.entity.User;
@@ -45,6 +45,7 @@ public class LoanService {
                 .loanAmount(request.getLoanAmount())
                 .interestRate(request.getInterestRate())
                 .duration(request.getDuration())
+                .loanStatus(LoanStatus.UNDER_REVIEW)
                 .build();
     }
 
@@ -54,7 +55,9 @@ public class LoanService {
                 .loanAmount(loan.getLoanAmount())
                 .interestRate(loan.getInterestRate())
                 .duration(loan.getDuration())
+                .loanStatus(loan.getLoanStatus())
                 .date(loan.getDate())
+                .updatedDate(loan.getUpdatedDate())
                 .build();
     }
 
@@ -64,6 +67,7 @@ public class LoanService {
             Loan loan = loanOptional.get();
             //loanApproval ki responsibility loanApprovalService ki hai
             loanApprovalService.approveLoan(loan);
+            loanRepository.save(loan);
 
         } else {
             throw new RuntimeException("Loan with ID " + loanId + " not found.");

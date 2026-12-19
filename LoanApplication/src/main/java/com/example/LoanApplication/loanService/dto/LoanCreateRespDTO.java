@@ -19,4 +19,5 @@ public class LoanCreateRespDTO {
     private Double totalAmount;
     private LoanStatus loanStatus;
     private LocalDate date;
+    private LocalDate updatedDate;
 }

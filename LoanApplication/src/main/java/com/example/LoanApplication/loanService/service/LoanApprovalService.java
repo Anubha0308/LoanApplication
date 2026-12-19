@@ -6,12 +6,8 @@ import lombok.*;
 import org.springframework.stereotype.Service;
 
 @Service
-@Builder
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public class LoanApprovalService {
+
     public void approveLoan(Loan loan) {
         loan.setLoanStatus(LoanStatus.APPROVED);
     }
