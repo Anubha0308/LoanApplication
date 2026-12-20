@@ -5,6 +5,7 @@ import com.example.LoanApplication.userService.api.UserLookUp;
 import com.example.LoanApplication.userService.dto.UserCreateReqDto;
 import com.example.LoanApplication.userService.dto.UserCreateRespDto;
 import com.example.LoanApplication.userService.entity.User;
+import com.example.LoanApplication.userService.enums.Gender;
 import com.example.LoanApplication.userService.exception.DuplicateResourceException;
 import com.example.LoanApplication.userService.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -57,7 +58,7 @@ public class UserService implements UserLookUp {
                 .lastName(request.getLastName())
                 .email(request.getEmail())
                 .age(request.getAge())
-                .gender(request.getGender())
+                .gender(Gender.valueOf(request.getGender()))
                 .phoneNumber(request.getPhoneNumber())
                 .build();
     }

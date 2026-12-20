@@ -1,6 +1,5 @@
 package com.example.LoanApplication.userService.dto;
 
-import com.example.LoanApplication.userService.enums.Gender;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -24,10 +23,12 @@ public class UserCreateReqDto {
     @Min(value = 19, message = "You must be above 18 years old")
     private int age;
 
-    @NotNull(message = "Please select your gender")
-    private Gender gender;
+    @NotBlank(message = "Please select your gender")
+    @Pattern(regexp = "MALE|FEMALE|OTHER", message = "Gender must be MALE, FEMALE, or OTHER")
+    private String gender;
 
     @NotBlank(message = "Phone number is required")
+    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be 10 digits")
     private String phoneNumber;
 
 }
