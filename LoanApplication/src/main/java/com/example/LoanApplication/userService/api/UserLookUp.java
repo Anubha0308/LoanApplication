@@ -6,5 +6,5 @@ import java.util.Optional;
 
 public interface UserLookUp {
 
-    public Optional<User> getUserByEmail(String email);
+    public User getUserByEmail(String email);
 }

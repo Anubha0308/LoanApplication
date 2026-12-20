@@ -9,7 +9,6 @@ import com.example.LoanApplication.userService.exception.DuplicateResourceExcept
 import com.example.LoanApplication.userService.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 
 @Service
 public class UserService implements UserLookUp {
@@ -32,8 +31,11 @@ public class UserService implements UserLookUp {
     }
 
     @Override
-    public Optional<User> getUserByEmail(String email) {
-        return userRepository.findByEmail(email);
+    public User getUserByEmail(String email) {
+
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException(
+                        "User with email " + email + " not found."));
     }
 
     public UserCreateRespDto findUserByEmail(String email) {

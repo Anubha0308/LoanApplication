@@ -3,14 +3,12 @@ package com.example.LoanApplication.loanService.service;
 import com.example.LoanApplication.loanService.dto.LoanCreateReqDTO;
 import com.example.LoanApplication.loanService.dto.LoanCreateRespDTO;
 import com.example.LoanApplication.loanService.entity.Loan;
-import com.example.LoanApplication.common.exception.UserNotFoundException;
 import com.example.LoanApplication.loanService.enums.LoanStatus;
 import com.example.LoanApplication.loanService.repository.LoanRepository;
 import com.example.LoanApplication.userService.api.UserLookUp;
 import com.example.LoanApplication.userService.entity.User;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 
 @Service
 public class LoanService {
@@ -28,13 +26,10 @@ public class LoanService {
     public LoanCreateRespDTO requestLoan(LoanCreateReqDTO loanCreateReqDTO) {
 
         //get the userId from email here
-        Optional<User> user = userLookUp.getUserByEmail(
-                loanCreateReqDTO.getUserEmail()
-        );
-        if(user.isEmpty()) {
-            throw new UserNotFoundException("User with email " + loanCreateReqDTO.getUserEmail() + " not found.");
-        }
-        Loan loan = mapToEntity(loanCreateReqDTO, user.get());
+        User user = userLookUp.getUserByEmail(
+                loanCreateReqDTO.getUserEmail());
+
+        Loan loan = mapToEntity(loanCreateReqDTO, user);
         Loan loanResp = loanRepository.save(loan);
         return mapToDto(loanResp);
     }
@@ -62,26 +57,17 @@ public class LoanService {
     }
 
     public void reviewLoan(Long loanId) {
-        Optional<Loan> loanOptional = loanRepository.findById(loanId);
-        if (loanOptional.isPresent()) {
-            Loan loan = loanOptional.get();
-            //loanApproval ki responsibility loanApprovalService ki hai
-            loanApprovalService.approveLoan(loan);
-            loanRepository.save(loan);
+        Loan loan = loanRepository.findById(loanId)
+                .orElseThrow(() -> new RuntimeException("Loan with ID " + loanId + " not found."));
 
-        } else {
-            throw new RuntimeException("Loan with ID " + loanId + " not found.");
-        }
+            //loanApproval ki responsibility loanApprovalService ki hai
+        loanApprovalService.approveLoan(loan);
+        loanRepository.save(loan);
     }
 
     public LoanCreateRespDTO checkLoanStatus(Long loanId) {
-        Optional<Loan> loanOptional = loanRepository.findById(loanId);
-        if (loanOptional.isPresent()) {
-            Loan loan = loanOptional.get();
-            return mapToDto(loan);
-
-        } else {
-            throw new RuntimeException("Loan with ID " + loanId + " not found.");
-        }
+        Loan loan = loanRepository.findById(loanId)
+                .orElseThrow(() -> new RuntimeException("Loan with ID " + loanId + " not found."));
+        return mapToDto(loan);
     }
 }

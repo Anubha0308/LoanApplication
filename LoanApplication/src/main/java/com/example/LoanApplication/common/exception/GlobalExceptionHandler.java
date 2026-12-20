@@ -1,57 +1,82 @@
 package com.example.LoanApplication.common.exception;
 
 
+import com.example.LoanApplication.common.dto.ExceptionResponseDTO;
+import com.example.LoanApplication.common.dto.ValidationExceptionResponseDTO;
 import com.example.LoanApplication.userService.dto.ApiResponse;
 import com.example.LoanApplication.userService.exception.DuplicateResourceException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     //method-level annotation that catches specific exceptions thrown during request handling and turns them into a controlled response
     @ExceptionHandler(DuplicateResourceException.class)
-    public ResponseEntity<ApiResponse<Void>> handleDuplicateResource(
-            DuplicateResourceException ex) {
+    public ResponseEntity<ExceptionResponseDTO> handleDuplicateResource(
+            DuplicateResourceException ex, HttpServletRequest request) {
 
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .success(false)
+        ExceptionResponseDTO response = ExceptionResponseDTO.builder()
+                .timestamp(LocalDateTime.now())
+                .statusCode(HttpStatus.CONFLICT.value())
+                .error(HttpStatus.CONFLICT.getReasonPhrase())
                 .message(ex.getMessage())
-                .data(null)
+                .path(request.getRequestURI())
                 .build();
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(response);
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ApiResponse<Void>> handleUserNotFound(
-            UserNotFoundException ex) {
+    public ResponseEntity<ExceptionResponseDTO> handleUserNotFound(
+            UserNotFoundException ex, HttpServletRequest request) {
 
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .success(false)
-                .message(ex.getMessage())
-                .data(null)
-                .build();
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+       ExceptionResponseDTO response = ExceptionResponseDTO.builder()
+               .timestamp(LocalDateTime.now())
+               .statusCode(HttpStatus.NOT_FOUND.value())
+               .error(HttpStatus.NOT_FOUND.getReasonPhrase())
+               .message(ex.getMessage())
+               .path(request.getRequestURI())
+               .build();
+       return ResponseEntity
+               .status(HttpStatus.NOT_FOUND)
+               .body(response);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse<Void>> handleMethodArgumentNotValidException(
-            MethodArgumentNotValidException ex) {
+    public ResponseEntity<ValidationExceptionResponseDTO> handleMethodArgumentNotValidException(
+            MethodArgumentNotValidException ex, HttpServletRequest request) {
 
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .success(false)
-                .message("Validation failed: " + ex.getBindingResult().getFieldError().getDefaultMessage())
-                .data(null)
+        Map<String, String> fieldErrors = new HashMap<>();
+
+
+        ex.getBindingResult().getFieldErrors()
+                .forEach(error ->
+                        fieldErrors.put(error.getField(), error.getDefaultMessage()));
+
+        ValidationExceptionResponseDTO exceptionResponse = ValidationExceptionResponseDTO.builder()
+                .timestamp(LocalDateTime.now())
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .error(HttpStatus.BAD_REQUEST.getReasonPhrase())
+                .message("Validation Failed")
+                .path(request.getRequestURI())
+                .fieldErrors(fieldErrors)
                 .build();
+
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(response);
+                .body(exceptionResponse);
     }
 }
 //Void
