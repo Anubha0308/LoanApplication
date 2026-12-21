@@ -11,3 +11,4 @@ public class LoanApplication {
 	}
 	//run method it takes care of initializing the application context, starting the embedded server
 }
+//how to check working directory
